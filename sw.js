@@ -1,4 +1,4 @@
-const CACHE='cqms-public-test-v07';
+const CACHE='cqms-public-test-v08';
 const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('cqms-public-test-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
